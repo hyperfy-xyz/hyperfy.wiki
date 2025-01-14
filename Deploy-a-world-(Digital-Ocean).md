@@ -1,7 +1,7 @@
 
 This is a quick and dirty guide to getting a world up and running on digital ocean, using cloudflare to point your own domain at the world with SSL enabled.
 
-### 1. Create Droplet
+### 1. Create droplet
 
 Create your droplet in digital ocean.
 For this example i'm using a cheap $6/mo droplet which should be plenty for basic worlds:
@@ -12,15 +12,13 @@ Make sure to set up SSH access you can shell into the server.
 
 Once set up, Digital Ocean gives you the IP address of your droplet.
 
-### 2. Configure Droplet
-
-#### SSH into the server
+### 2. SSH into droplet
 
 ```bash
 ssh root@<ip-address>
 ```
 
-#### Create a working directory and clone the repo
+### 3. Create working directory & clone repo
 
 ```bash
 sudo mkdir -p /var/www/
@@ -37,7 +35,7 @@ nano ~/.bashrc
 
 and add `cd /var/www/hyperfy` to the bottom of the file
 
-#### Install node
+### 4. Install node
 
 ```bash
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
@@ -47,7 +45,7 @@ nvm use
 
 If you run into `nvm not found` or similar, reboot shell or just exit ssh and re-ssh in
 
-#### Configure .env
+### 5. Configure .env
 
 ```bash
 cp .env.example .env
@@ -56,7 +54,7 @@ nano .env
 
 Change the urls to use the public domain host that you'll be setting up later with cloudflare
 
-#### Install and Start the world
+### 6. Install and Start the world
 
 ```bash
 npm install
@@ -77,7 +75,7 @@ pm2 start "npm run start" --name=app
 
 You can see logs by running `pm2 log` and restart the server with `pm2 restart app` etc.
 
-#### Setup NGINX Reverse Proxy
+### 7. Setup NGINX
 
 ```bash
 sudo apt update
@@ -127,7 +125,7 @@ sudo nginx -t
 sudo systemctl restart nginx
 ```
 
-#### Configure Cloudflare
+### 8. Configure cloudflare
 
 Assuming you already have your domain and DNS managed by cloudflare, go to the DNS page of your domain.
 
@@ -137,6 +135,6 @@ Add a new DNS entry:
 - Content: <ip-address>
 - Proxied: yes
 
-#### That's it!
+### 9. That's it!
 
 Your world should now be accessible via the domain you set up!
